@@ -246,7 +246,7 @@ aboutLibraries {
 
 dependencies {
     // Compose BOM
-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
 
     // Compose
@@ -268,7 +268,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     // LiveKit
-    implementation("io.livekit:livekit-android:2.31.0")
+    implementation("io.livekit:livekit-android:2.32.0")
     implementation("io.livekit:livekit-android-compose-components:2.4.2")
 
     // Retrofit + OkHttp
@@ -312,7 +312,7 @@ dependencies {
     // The platform's org.json is stubbed out in local unit tests, so the chat wire format -- which
     // is JSON end to end -- could not be round-tripped without a real implementation on the test
     // classpath. Test-only: the app itself still uses the one built into Android.
-    testImplementation("org.json:json:20260814")
+    testImplementation("org.json:json:20261213")
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     // For @SdkSuppress, which lint requires over @RequiresApi on a test that needs a newer API.
