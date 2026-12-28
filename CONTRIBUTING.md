@@ -88,6 +88,18 @@ make clean
 Builds accept `SERVER=<host>` as a shorthand for `-PdefaultServerHost`, e.g.
 `make build-dev SERVER=staging.example.com`.
 
+### Changing dependencies
+
+`app/gradle.lockfile` lists the exact version of every library that ships in the app,
+including the indirect ones. After changing a dependency, update it and commit it with
+the change:
+
+```bash
+./gradlew :app:dependencies --configuration releaseRuntimeClasspath --write-locks
+```
+
+CI fails if the file is out of date. Dependabot updates it by itself.
+
 ## Project structure
 
 Single `:app` module, with this source layout under `app/src/main/java/com/bedrud/app/`:
@@ -148,7 +160,7 @@ Every PR runs [`pr-build.yml`](.github/workflows/pr-build.yml):
 
 | Job         | What it does                                                              |
 |-------------|---------------------------------------------------------------------------|
-| Lint & Test | `./gradlew lint` and `./gradlew testDebugUnitTest`                         |
+| Lint & Test | The dependency lock file, `./gradlew lint` and `./gradlew testDebugUnitTest` |
 | Instrumented tests | The instrumented tests on an API 36 emulator, split across three runners; not a required check yet |
 | Dev build   | Builds a signed **dev** APK and comments install links on the PR           |
 

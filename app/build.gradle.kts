@@ -244,6 +244,14 @@ aboutLibraries {
     }
 }
 
+// gradle.lockfile lists the exact version of every library that ships in the app, including the
+// indirect ones, so that tools can check them for known vulnerabilities. A release build fails if
+// a version there is older than what is asked for below. After changing a dependency, run
+// ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --write-locks
+configurations.matching { it.name == "releaseRuntimeClasspath" }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
+}
+
 dependencies {
     // Compose BOM
     val composeBom = platform("androidx.compose:compose-bom:2026.09.00")

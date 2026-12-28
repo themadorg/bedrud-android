@@ -44,6 +44,13 @@ jobs:
         with:
           cache-provider: basic
 
+      # Only a release build uses the lock file, and no job here makes one. Without this check, an
+      # outdated file would first show when a release is cut.
+      - name: Check the dependency lock file
+        run: |
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --write-locks --no-daemon -q > /dev/null
+          git diff --exit-code app/gradle.lockfile
+
       - name: Run lint
         run: ./gradlew lint --no-daemon
 
